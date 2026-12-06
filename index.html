@@ -203,28 +203,102 @@
 
     <!-- Centered Login Box -->
     <main class="w-full flex-1 flex items-center justify-center p-4 sm:p-6">
-        <div class="animate-card-entrance w-full max-w-sm p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300">
-            <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100 text-center mb-6 tracking-tight transition-colors duration-300">Login</h1>
+        <div id="authCard" class="animate-card-entrance w-full max-w-sm p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300">
+            
+            <!-- STEP 1: LOGIN VIEW -->
+            <div id="loginView">
+                <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100 text-center mb-6 tracking-tight transition-colors duration-300">Login</h1>
 
-            <form id="loginForm" onsubmit="event.preventDefault();" class="space-y-4">
-                <div>
-                    <label for="username" class="sr-only">Username</label>
-                    <input id="username" name="username" type="text" placeholder="Username" autocomplete="username" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                <form id="loginForm" onsubmit="event.preventDefault();" class="space-y-4">
+                    <div>
+                        <label for="username" class="sr-only">Username</label>
+                        <input id="username" name="username" type="text" placeholder="Username" autocomplete="username" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <div>
+                        <label for="password" class="sr-only">Password</label>
+                        <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <button type="submit" id="loginBtn" data-tooltip="Sign in to your account" class="w-full py-2.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 active:translate-y-0 active:scale-[0.98]">
+                        Login
+                    </button>
+                </form>
+
+                <p class="mt-5 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-300">
+                    Don't have an account, <a href="#" id="createAccountLink" data-tooltip="Create a new account" class="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 hover:underline underline-offset-2 transition-colors duration-200">Create one</a>
+                </p>
+            </div>
+
+            <!-- STEP 2: CREATE ACCOUNT VIEW -->
+            <div id="registerView" class="hidden">
+                <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100 text-center mb-1.5 tracking-tight transition-colors duration-300">Create Account</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 text-center mb-5">Enter your details and verify your email</p>
+
+                <form id="registerForm" onsubmit="event.preventDefault();" class="space-y-3.5">
+                    <div>
+                        <label for="regEmail" class="sr-only">Email</label>
+                        <input id="regEmail" name="email" type="email" placeholder="Valid Email (e.g. you@example.com)" autocomplete="email" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <div>
+                        <label for="regDisplayName" class="sr-only">Display Name</label>
+                        <input id="regDisplayName" name="displayName" type="text" placeholder="Display Name" autocomplete="name" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <div>
+                        <label for="regUsername" class="sr-only">Username</label>
+                        <input id="regUsername" name="username" type="text" placeholder="Username" autocomplete="username" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <div>
+                        <label for="regPassword" class="sr-only">Password</label>
+                        <input id="regPassword" name="password" type="password" placeholder="Password (min 6 characters)" autocomplete="new-password" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <button type="submit" id="registerBtn" data-tooltip="Send email verification code" class="w-full py-2.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 active:translate-y-0 active:scale-[0.98]">
+                        Send Verification Code
+                    </button>
+                </form>
+
+                <p class="mt-5 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-300">
+                    Already have an account? <a href="#" id="backToLoginLink" data-tooltip="Return to login" class="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 hover:underline underline-offset-2 transition-colors duration-200">Login</a>
+                </p>
+            </div>
+
+            <!-- STEP 3: EMAIL VERIFICATION VIEW -->
+            <div id="verifyEmailView" class="hidden">
+                <div class="w-10 h-10 mx-auto mb-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
                 </div>
+                <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100 text-center mb-1.5 tracking-tight">Verify Your Email</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 text-center mb-5 leading-relaxed">
+                    We sent a 6-digit code to <span id="verifyTargetEmail" class="font-semibold text-slate-700 dark:text-slate-200"></span>
+                </p>
 
-                <div>
-                    <label for="password" class="sr-only">Password</label>
-                    <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" class="w-full px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                <form id="verifyForm" onsubmit="event.preventDefault();" class="space-y-4">
+                    <div>
+                        <label for="verificationCodeInput" class="sr-only">Verification Code</label>
+                        <input id="verificationCodeInput" name="code" type="text" inputmode="numeric" maxlength="6" placeholder="000000" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-center text-lg font-bold tracking-[0.35em] tabular-nums text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-600 outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition-all duration-200" />
+                    </div>
+
+                    <button type="submit" id="verifySubmitBtn" data-tooltip="Verify code and finish signup" class="w-full py-2.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 active:translate-y-0 active:scale-[0.98]">
+                        Verify &amp; Create Account
+                    </button>
+                </form>
+
+                <div class="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <button type="button" id="editDetailsBtn" class="hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+                        &larr; Edit details
+                    </button>
+                    <button type="button" id="resendCodeBtn" class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2">
+                        Resend code
+                    </button>
                 </div>
+            </div>
 
-                <button type="submit" id="loginBtn" data-tooltip="Sign in to your account" class="w-full py-2.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 active:translate-y-0 active:scale-[0.98]">
-                    Login
-                </button>
-            </form>
-
-            <p class="mt-5 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-300">
-                Don't have an account, <a href="#" id="createAccountLink" onclick="event.preventDefault();" data-tooltip="Create a new account" class="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 hover:underline underline-offset-2 transition-colors duration-200">Create one</a>
-            </p>
         </div>
     </main>
 
@@ -247,7 +321,10 @@
 
     <script>
         // --- Server Configuration ---
-        const RENDER_SERVER_URL = 'https://meetingchat.onrender.com/api/check-account';
+        const RENDER_BASE_URL = 'https://meetingchat.onrender.com';
+        const RENDER_SERVER_URL = `${RENDER_BASE_URL}/api/check-account`;
+        const RENDER_REGISTER_START_URL = `${RENDER_BASE_URL}/api/register/start`;
+        const RENDER_REGISTER_VERIFY_URL = `${RENDER_BASE_URL}/api/register/verify`;
 
         // --- State Management ---
         const THEME_CYCLE = ['light', 'dark', 'system'];
@@ -301,10 +378,34 @@
 
         const loginForm = document.getElementById('loginForm');
         const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
         const loginBtn = document.getElementById('loginBtn');
+        const createAccountLink = document.getElementById('createAccountLink');
+        const backToLoginLink = document.getElementById('backToLoginLink');
+
+        const loginView = document.getElementById('loginView');
+        const registerView = document.getElementById('registerView');
+        const verifyEmailView = document.getElementById('verifyEmailView');
+
+        const registerForm = document.getElementById('registerForm');
+        const regEmailInput = document.getElementById('regEmail');
+        const regDisplayNameInput = document.getElementById('regDisplayName');
+        const regUsernameInput = document.getElementById('regUsername');
+        const regPasswordInput = document.getElementById('regPassword');
+        const registerBtn = document.getElementById('registerBtn');
+
+        const verifyForm = document.getElementById('verifyForm');
+        const verifyTargetEmail = document.getElementById('verifyTargetEmail');
+        const verificationCodeInput = document.getElementById('verificationCodeInput');
+        const verifySubmitBtn = document.getElementById('verifySubmitBtn');
+        const editDetailsBtn = document.getElementById('editDetailsBtn');
+        const resendCodeBtn = document.getElementById('resendCodeBtn');
+
         const topBanner = document.getElementById('topBanner');
         const topBannerDot = document.getElementById('topBannerDot');
         const topBannerMessage = document.getElementById('topBannerMessage');
+
+        let pendingRegistration = null;
 
         // --- Initialization ---
         function init() {
@@ -574,6 +675,28 @@
             customTooltip.classList.add('opacity-0', '-translate-y-1.5', 'scale-95');
         }
 
+        // --- Auth View Switching ---
+        function switchAuthView(viewName) {
+            hideTooltip();
+            [loginView, registerView, verifyEmailView].forEach((view) => {
+                view.classList.add('hidden');
+                view.classList.remove('animate-panel-reveal');
+            });
+
+            const targetView = viewName === 'register'
+                ? registerView
+                : viewName === 'verify'
+                    ? verifyEmailView
+                    : loginView;
+
+            targetView.classList.remove('hidden');
+            targetView.classList.add('animate-panel-reveal');
+        }
+
+        function isValidEmailFormat(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
         // --- Smooth Top Banner & Render Server Account Check ---
         let topBannerTimeout;
         function showTopBanner(message, type = 'error') {
@@ -595,7 +718,7 @@
             topBannerTimeout = setTimeout(() => {
                 topBanner.classList.remove('translate-y-0', 'opacity-100');
                 topBanner.classList.add('-translate-y-24', 'opacity-0', 'pointer-events-none');
-            }, 3800);
+            }, 4200);
         }
 
         async function handleLoginSubmit(e) {
@@ -636,7 +759,8 @@
                 if (!accountExists) {
                     showTopBanner('Account was not found in the database', 'error');
                 } else {
-                    showTopBanner(`Welcome back, ${username}!`, 'success');
+                    const greetingName = data.displayName || username;
+                    showTopBanner(`Welcome back, ${greetingName}!`, 'success');
                 }
             } catch (err) {
                 // If the Render server is unreachable or returns not-found, display the database message
@@ -645,6 +769,136 @@
                 loginBtn.disabled = false;
                 loginBtn.classList.remove('opacity-75', 'cursor-wait');
                 loginBtn.textContent = originalText;
+            }
+        }
+
+        async function handleRegisterStart(e) {
+            if (e) e.preventDefault();
+
+            const email = regEmailInput.value.trim();
+            const displayName = regDisplayNameInput.value.trim();
+            const username = regUsernameInput.value.trim();
+            const password = regPasswordInput.value;
+
+            if (!email || !isValidEmailFormat(email)) {
+                showTopBanner('Please enter a valid email address.', 'warning');
+                regEmailInput.focus();
+                return;
+            }
+            if (!displayName) {
+                showTopBanner('Please enter a display name.', 'warning');
+                regDisplayNameInput.focus();
+                return;
+            }
+            if (!username || username.length < 3) {
+                showTopBanner('Username must be at least 3 characters.', 'warning');
+                regUsernameInput.focus();
+                return;
+            }
+            if (!password || password.length < 6) {
+                showTopBanner('Password must be at least 6 characters.', 'warning');
+                regPasswordInput.focus();
+                return;
+            }
+
+            const originalText = registerBtn.textContent;
+            registerBtn.disabled = true;
+            registerBtn.classList.add('opacity-75', 'cursor-wait');
+            registerBtn.textContent = 'Sending code...';
+
+            try {
+                const response = await fetch(RENDER_REGISTER_START_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ email, displayName, username, password })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    showTopBanner(data.message || 'Could not start registration.', 'error');
+                    return;
+                }
+
+                pendingRegistration = { email, displayName, username };
+                verifyTargetEmail.textContent = email;
+                verificationCodeInput.value = '';
+                switchAuthView('verify');
+                verificationCodeInput.focus();
+
+                if (data.demoCode) {
+                    showTopBanner(`Verification code sent! (Demo code: ${data.demoCode})`, 'success');
+                } else {
+                    showTopBanner(`Verification code sent to ${email}`, 'success');
+                }
+            } catch (err) {
+                showTopBanner('Could not reach the Render server. Make sure it is live.', 'error');
+            } finally {
+                registerBtn.disabled = false;
+                registerBtn.classList.remove('opacity-75', 'cursor-wait');
+                registerBtn.textContent = originalText;
+            }
+        }
+
+        async function handleVerifyCodeSubmit(e) {
+            e.preventDefault();
+            if (!pendingRegistration) {
+                switchAuthView('register');
+                return;
+            }
+
+            const code = verificationCodeInput.value.trim();
+            if (!/^\d{6}$/.test(code)) {
+                showTopBanner('Please enter the 6-digit verification code.', 'warning');
+                verificationCodeInput.focus();
+                return;
+            }
+
+            const originalText = verifySubmitBtn.textContent;
+            verifySubmitBtn.disabled = true;
+            verifySubmitBtn.classList.add('opacity-75', 'cursor-wait');
+            verifySubmitBtn.textContent = 'Verifying...';
+
+            try {
+                const response = await fetch(RENDER_REGISTER_VERIFY_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: pendingRegistration.email,
+                        code
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    showTopBanner(data.message || 'Invalid or expired verification code.', 'error');
+                    return;
+                }
+
+                // Pre-fill login username and switch back to login screen
+                usernameInput.value = pendingRegistration.username;
+                passwordInput.value = '';
+                regEmailInput.value = '';
+                regDisplayNameInput.value = '';
+                regUsernameInput.value = '';
+                regPasswordInput.value = '';
+                pendingRegistration = null;
+
+                switchAuthView('login');
+                showTopBanner('Email verified & account created! You can now log in.', 'success');
+            } catch (err) {
+                showTopBanner('Could not reach the Render server to verify.', 'error');
+            } finally {
+                verifySubmitBtn.disabled = false;
+                verifySubmitBtn.classList.remove('opacity-75', 'cursor-wait');
+                verifySubmitBtn.textContent = originalText;
             }
         }
 
@@ -723,6 +977,22 @@
         // --- Event Listeners ---
         themeToggle.addEventListener('click', cycleTheme);
         loginForm.addEventListener('submit', handleLoginSubmit);
+        registerForm.addEventListener('submit', handleRegisterStart);
+        verifyForm.addEventListener('submit', handleVerifyCodeSubmit);
+
+        createAccountLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchAuthView('register');
+            regEmailInput.focus();
+        });
+        backToLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchAuthView('login');
+            usernameInput.focus();
+        });
+        editDetailsBtn.addEventListener('click', () => switchAuthView('register'));
+        resendCodeBtn.addEventListener('click', () => handleRegisterStart());
+
         startPauseBtn.addEventListener('click', toggleTimer);
         resetBtn.addEventListener('click', resetTimer);
         expandedStartPauseBtn.addEventListener('click', toggleTimer);
